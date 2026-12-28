@@ -15,3 +15,11 @@ data/calibration/*
 data/sample_videos/*
 !data/sample_videos/.gitkeep
 !data/sample_videos/synthetic_rising_water.mp4
+# Never commit private credentials or local keys.
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+config/local*.json

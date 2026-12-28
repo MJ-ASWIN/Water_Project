@@ -19,7 +19,7 @@ DEFAULTS = {
         "min_region_area_frac": 0.003,
         "v_ref": None,          # locked dry-road brightness (None = per-frame ROI median)
     },
-    "serial": {"port": "COM5", "baud": 115200, "heartbeat_s": 1.0, "simulate": False},
+    "serial": {"port": None, "baud": 115200, "heartbeat_s": 1.0, "simulate": True},
     # Gaussian uncertainty model (heuristic until calibrated on labelled data)
     "uncertainty": {
         "window": 15, "smooth_n": 5, "min_samples": 5,
@@ -67,3 +67,12 @@ def save_config(cfg: dict, path: Path = CONFIG_PATH) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(cfg, f, indent=2)
+
+
+def resolve_serial(cfg: dict, port_override=None, force_simulate=False):
+    """Never activate a serial device unless hardware is explicitly configured."""
+    settings = cfg["serial"]
+    port = port_override or settings.get("port")
+    simulate = bool(force_simulate or not port or
+                    (port_override is None and settings.get("simulate", True)))
+    return (None if simulate else port), simulate

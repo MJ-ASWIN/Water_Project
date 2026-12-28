@@ -19,7 +19,7 @@ import cv2
 import numpy as np
 
 from camera import Camera
-from configuration import ROOT, load_config, save_config
+from configuration import ROOT, load_config, save_config, resolve_serial
 from coverage_estimator import estimate_coverage
 from dashboard import render_dashboard
 from esp32_interface import Esp32Link
@@ -72,8 +72,8 @@ def main() -> int:
 
     ev = EventLogger(ROOT / cfg["logging"]["measurements_csv"], ROOT / cfg["logging"]["events_log"])
     sc = cfg["serial"]
-    link = Esp32Link(args.port or sc["port"], sc["baud"], sc["heartbeat_s"],
-                     simulate=bool(args.simulate or sc.get("simulate")))
+    port, simulate = resolve_serial(cfg, args.port, args.simulate)
+    link = Esp32Link(port, sc["baud"], sc["heartbeat_s"], simulate=simulate)
     link.start()
 
     gm = GaussianCoverageModel(**cfg["uncertainty"])

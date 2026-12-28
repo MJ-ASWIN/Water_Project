@@ -35,10 +35,10 @@
     "v_ref": null
   },
   "serial": {
-    "port": "COM5",
+    "port": null,
     "baud": 115200,
     "heartbeat_s": 1.0,
-    "simulate": false
+    "simulate": true
   },
   "uncertainty": {
     "window": 15,

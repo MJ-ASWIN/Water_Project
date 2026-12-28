@@ -21,6 +21,7 @@ class App:
         self.pipeline.clear_reference()
         self.link=WindowsLink(port)
         self.link.start()
+        # Random per-process session guard; not a stored credential or external API key.
         self.token=secrets.token_urlsafe(24)
         self.lock=threading.RLock()
         self.last_frame=None
@@ -87,14 +88,17 @@ class App:
 
 def handler(app,port):
     class Handler(BaseHTTPRequestHandler):
+        def local_host(self):
+            return self.headers.get("Host") in (f"127.0.0.1:{port}", f"localhost:{port}")
         def do_GET(self):
+            if not self.local_host():self.send_error(403);return
             allowed={"/":("index.html","text/html; charset=utf-8"),"/app.js":("app.js","application/javascript; charset=utf-8"),"/style.css":("style.css","text/css; charset=utf-8")}
             if self.path not in allowed:self.send_error(404);return
             name,mime=allowed[self.path];data=(ROOT/"web"/name).read_bytes()
             if name=="index.html":data=data.replace(b"__DWCRE_TOKEN__",app.token.encode())
             self.send_response(200);self.send_header("Content-Type",mime);self.send_header("Content-Length",str(len(data)));self.send_header("Cache-Control","no-store");self.send_header("X-Content-Type-Options","nosniff");self.end_headers();self.wfile.write(data)
         def do_POST(self):
-            if self.path!="/api" or not secrets.compare_digest(self.headers.get("X-DWCRE-Token",""),app.token):
+            if not self.local_host() or self.path!="/api" or not secrets.compare_digest(self.headers.get("X-DWCRE-Token",""),app.token):
                 self.send_error(403);return
             if self.headers.get("Origin") not in (None,f"http://127.0.0.1:{port}",f"http://localhost:{port}"):
                 self.send_error(403);return

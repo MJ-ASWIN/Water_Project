@@ -28,6 +28,14 @@ Replace COM4 with the actual serial port if needed.
 
 Simulation responses are not hardware acknowledgements. The PowerShell launchers also work with the local virtual environment or standard Python, if local script execution policy permits.
 
+## Configuration and privacy
+
+- No cloud API, external service, API key, account or model download is required.
+- The dashboard uses a local HTTP endpoint between your browser and the Python process on `127.0.0.1`. Its session token is randomly generated at startup, is not stored in the repository, and protects that connection. Do not expose the development server to the internet.
+- The default is simulation with no serial port. Pass `--port COM4` (or your actual port) for real ESP32 communication. The Windows launchers also default to simulation.
+- Optional settings: copy `config/config.full_example.json` to `config/config.json` and edit your local camera or serial settings. The copy is excluded from Git; if using a persistent serial port in the legacy OpenCV app, set its port and `simulate: false` explicitly.
+- Local logs, calibration imagery, virtual environments and credentials are excluded from Git. The included benchmark files and video are synthetic test artifacts, not real road footage.
+
 ## Reproduce the benchmark
 ```
 .\.venv\Scripts\python.exe -B scripts\run_bench.py --port COM4
@@ -52,5 +60,5 @@ The benchmark generates labelled synthetic frames based on the original reposito
 ## Interpretation
 Candidate image area and model-based visual risk are experimental, not physical measurements or crossing advice. LOW means low apparent cue, not safe. The smooth-surface false-positive benchmark demonstrates that RGB appearance cannot establish standing water. Camera calibration, real labelled imagery, validated uncertainty, and additional ranging hardware are needed for future stages. Water depth and edge distance remain UNKNOWN. Keep demonstrations stationary, on a dry bench; never drive into water using this prototype.
 
-The local server listens only on 127.0.0.1. Webcam frames are processed in memory; only numeric measurements and explanations are written to the local logs folder. No new camera frames are uploaded or stored by the app.
+The local server listens only on 127.0.0.1. Webcam frames are processed in memory; only numeric measurements and explanations are written to the local logs folder. No new camera frames are uploaded to a third party or stored by the app.
 
