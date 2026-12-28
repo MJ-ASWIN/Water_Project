@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="dwcre-token" content="__DWCRE_TOKEN__"><title>DWCRE · Vision bench</title><link rel="stylesheet" href="/style.css"></head>
+<body><main>
+<header><div><p class="kicker">DWCRE / Camera-only prototype</p><h1>Water-crossing vision bench</h1><p>Webcam, original risk engine, ESP32 USB telemetry</p></div><span id="connection" class="pill">Camera off</span></header>
+<section class="main-grid">
+<div class="card visual"><div class="bar"><h2>Analysis view</h2><div><button id="start">Start camera</button><button id="stop" disabled>Stop</button></div></div>
+<label for="device">Camera source</label><select id="device"><option value="">Default camera</option></select>
+<div class="screen"><img id="overlay" alt="Processed image showing candidate-water overlay" hidden><video id="video" autoplay muted playsinline></video><span id="placeholder">Connect your USB camera and start the preview.</span></div>
+<canvas id="capture" hidden></canvas><div class="bar action"><button id="reference" disabled>Lock dry-road reference</button><button id="reset">Clear calibration</button></div>
+<p class="hint">Keep the rig stationary. Lock the reference only when the road area is known dry. Blue tint highlights candidate pixels; yellow outlines the ROI.</p>
+</div>
+<div class="card"><h2>Current visual risk</h2><div id="risk" class="risk UNKNOWN">UNKNOWN</div>
+<div class="stats"><div><span>Candidate coverage</span><strong id="coverage">—</strong><div class="gauge"><i id="coveragebar"></i></div></div><div><span>Visual risk score</span><strong id="score">—</strong><div class="gauge"><i id="scorebar"></i></div></div><div><span>Estimated coverage</span><strong id="mean">—</strong></div><div><span>3 sec projection</span><strong id="pred">—</strong></div><div><span>Evidence quality</span><strong id="quality">—</strong></div><div><span>Processing time</span><strong id="latency">—</strong></div></div>
+<hr><div class="metric"><span>Reference brightness</span><strong id="cal">Not locked</strong></div><div class="metric"><span>ESP32 response</span><strong id="serial">Checking…</strong></div><div class="metric"><span>Water depth</span><strong>Unknown</strong></div><div class="metric"><span>Edge distance</span><strong>Unknown</strong></div>
+<div class="reason"><b>Decision explanation</b><ul id="reasons"><li>Waiting for camera and a verified dry reference.</li></ul></div></div>
+</section><footer>Experimental bench prototype. LOW is not a crossing recommendation. No water depth or distance is inferred. Video frames are processed locally and not stored.</footer>
+</main><script src="/app.js"></script></body></html>

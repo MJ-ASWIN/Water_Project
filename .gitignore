@@ -1,0 +1,17 @@
+# Local Python, tooling, and configuration
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+.env.*
+!.env.example
+config/config.json
+.vscode/
+logs/
+data/calibration/*
+!data/calibration/.gitkeep
+data/sample_videos/*
+!data/sample_videos/.gitkeep
+!data/sample_videos/synthetic_rising_water.mp4

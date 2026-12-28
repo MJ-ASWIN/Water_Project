@@ -1,0 +1,64 @@
+{
+  "mode": "synthetic stationary textured road; generated ground-truth masks",
+  "frames": 180,
+  "dry_reference": 108.97591400146484,
+  "risk_counts": {
+    "UNKNOWN": 5,
+    "LOW": 88,
+    "MEDIUM": 16,
+    "HIGH": 71
+  },
+  "transition_timeline": [
+    {
+      "t": 0.0,
+      "level": "UNKNOWN",
+      "coverage_pct": 0.0,
+      "response": "ACK:UNKNOWN"
+    },
+    {
+      "t": 0.333,
+      "level": "LOW",
+      "coverage_pct": 0.0,
+      "response": "ACK:LOW"
+    },
+    {
+      "t": 6.2,
+      "level": "MEDIUM",
+      "coverage_pct": 19.29,
+      "response": "ACK:MEDIUM"
+    },
+    {
+      "t": 7.267,
+      "level": "HIGH",
+      "coverage_pct": 30.66,
+      "response": "ACK:HIGH"
+    }
+  ],
+  "coverage_errors": {
+    "mae": 0.04207038778119991,
+    "rmse": 0.051366251929991634,
+    "n": 180
+  },
+  "segmentation": {
+    "precision": 1.0,
+    "recall": 0.8508636448090328,
+    "f1": 0.9194233699444917,
+    "iou": 0.8508636448090328,
+    "fp_rate": 0.0
+  },
+  "mean_processing_ms": 80.92798667235508,
+  "p95_processing_ms": 107.09877008339387,
+  "dry_decoy_candidate_coverage": 0.48004538823147996,
+  "camera_missing_result": "UNKNOWN",
+  "serial_mode": "REAL",
+  "verified_acks_by_state": {
+    "UNKNOWN": 1,
+    "LOW": 9,
+    "MEDIUM": 2,
+    "HIGH": 8
+  },
+  "serial_errors": [],
+  "real_accuracy": null,
+  "distance_mm": null,
+  "depth_mm": null
+}

@@ -1,0 +1,89 @@
+{
+  "camera": {
+    "index": 0,
+    "width": 640,
+    "height": 480
+  },
+  "roi": {
+    "polygon_norm": [
+      [
+        0.1,
+        0.5
+      ],
+      [
+        0.9,
+        0.5
+      ],
+      [
+        0.98,
+        0.95
+      ],
+      [
+        0.02,
+        0.95
+      ]
+    ]
+  },
+  "detection": {
+    "blur_ksize": 5,
+    "texture_ksize": 7,
+    "texture_max": 8,
+    "sat_max": 70,
+    "dev_min": 25,
+    "morph_kernel": 5,
+    "min_region_area_frac": 0.003,
+    "v_ref": null
+  },
+  "serial": {
+    "port": "COM5",
+    "baud": 115200,
+    "heartbeat_s": 1.0,
+    "simulate": false
+  },
+  "uncertainty": {
+    "window": 15,
+    "smooth_n": 5,
+    "min_samples": 5,
+    "sigma_floor": 0.02,
+    "sigma_ceiling": 0.25,
+    "quality_inflation": 2.0,
+    "threshold": 0.3,
+    "ci_z": 1.96
+  },
+  "temporal": {
+    "history_s": 20.0,
+    "fit_window_s": 5.0,
+    "min_span_s": 1.0,
+    "min_points": 6,
+    "horizon_s": 3.0,
+    "max_slope_per_s": 0.2,
+    "max_gap_s": 2.0
+  },
+  "risk": {
+    "weights": {
+      "coverage": 0.4,
+      "exceed_prob": 0.35,
+      "predicted": 0.25
+    },
+    "coverage_full_scale": 0.5,
+    "medium_threshold": 0.25,
+    "high_threshold": 0.55,
+    "min_quality": 0.3,
+    "max_sigma": 0.2,
+    "min_samples": 5,
+    "deescalate_frames": 10
+  },
+  "motion": {
+    "scale": 0.25,
+    "max_shift_px": 4.0,
+    "min_response": 0.05
+  },
+  "logging": {
+    "measurements_csv": "logs/measurements.csv",
+    "events_log": "logs/events.log"
+  },
+  "dashboard": {
+    "history_s": 30.0,
+    "panel_width": 420
+  }
+}

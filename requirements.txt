@@ -1,0 +1,6 @@
+opencv-python
+numpy
+scipy
+pyserial
+pytest
+streamlit

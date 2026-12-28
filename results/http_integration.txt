@@ -1,0 +1,7 @@
+HTTP dashboard 200
+RESET {'level': 'UNKNOWN', 'reference': None, 'serial_status': 'ACK:UNKNOWN'}
+BEFORE CALIBRATION UNKNOWN ACK:UNKNOWN
+REFERENCE {'reference': 109.0630111694336, 'message': 'Reference locked; collecting stable frames'}
+STABLE DRY SYNTHETIC LOW coverage 0.0 ACK:LOW
+STOP {'level': 'UNKNOWN', 'serial_status': 'ACK:UNKNOWN'}
+End-to-end HTTP frame -> model -> physical ESP32 PASS
