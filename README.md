@@ -2,6 +2,19 @@
 
 Upgraded from the supplied Dynamic Water-Crossing Risk Engine repository. The existing ESP32-WROOM previously tested on COM4 has the compatible legacy protocol; a matching board does not need a new firmware flash for this phase.
 
+## Live interactive demos
+
+The public DWCRE visual-risk dashboard is available in two independent Vercel-hosted editions:
+
+| Edition | Live website |
+| --- | --- |
+| Royal Green + Gold | [Open Vision Demo](https://dwcre-vision-demo.vercel.app/) |
+| Olive Green + Oat Milk + Misty Blue | [Open Olive & Mist Demo](https://dwcre-olive.vercel.app/) |
+
+Both websites use simulated scenes, illustrative visual-risk scores and virtual ESP32 indicators. They run independently of the laptop, webcam and ESP32; they do not expose the local Python server, serial connection or real sensor data. They demonstrate the user experience, not a validated road-crossing decision system.
+
+For the camera-connected hardware bench, use the local setup below.
+
 ## Start here (Windows / VS Code)
 
 Install standard Python 3.10+ and open this project folder in VS Code. In its terminal:
